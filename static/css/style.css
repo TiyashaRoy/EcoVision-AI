@@ -214,3 +214,82 @@ footer {
     }
 }
 
+/* EcoVision AI Scanner */
+
+.scanner-page {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.scanner-page h1 {
+    color: #176b45;
+    font-size: 38px;
+}
+
+.scanner-box {
+    background: #ffffff;
+    padding: 35px;
+    margin-top: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+#imageInput {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+#previewContainer {
+    display: none;
+    margin: 25px auto;
+}
+
+#imagePreview {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+#scanButton {
+    background: #198754;
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#scanButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#resultBox {
+    margin-top: 30px;
+    padding: 20px;
+    background: #eaf7ef;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+#statusMessage {
+    margin-top: 15px;
+    color: #176b45;
+}
+
+@media (max-width: 600px) {
+    .scanner-page {
+        margin: 30px auto;
+        padding: 15px;
+    }
+
+    .scanner-box {
+        padding: 20px;
+    }
+}
+
