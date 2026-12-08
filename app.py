@@ -12,9 +12,10 @@ app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 # AI model location
 MODEL_PATH = os.path.join(
-    os.path.dirname(__file__),
+    os.path.dirname(os.path.abspath(__file__)),
     "waste_classifier.keras"
 )
+
 
 # Alphabetical order used by image_dataset_from_directory
 CLASS_NAMES = [
