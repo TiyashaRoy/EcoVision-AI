@@ -13,7 +13,6 @@ app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 # AI model location
 MODEL_PATH = os.path.join(
     os.path.dirname(__file__),
-    "model",
     "waste_classifier.keras"
 )
 
