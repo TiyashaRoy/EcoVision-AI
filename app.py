@@ -40,6 +40,9 @@ else:
 @app.route("/")
 def home():
     return render_template("index.html")
+    @app.route("/scanner")
+def scanner():
+    return render_template("scanner.html")
 
 
 @app.route("/health")
