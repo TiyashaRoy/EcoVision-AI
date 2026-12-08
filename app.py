@@ -55,24 +55,31 @@ def health():
 
 
 @app.route("/predict", methods=["POST"])
+
+@app.route("/predict", methods=["POST"])
 def predict():
 
     if model is None:
         return jsonify({
-            "error": "AI model is not available."
+            "error": "AI model is not available. Please check the model folder."
         }), 503
 
     if "image" not in request.files:
-        return jsonify({
-            "error": "Please upload an image."
-        }), 400
+        return jsonify({"error": "Please upload an image."}), 400
 
     file = request.files["image"]
 
     if file.filename == "":
-        return jsonify({
-            "error": "No image selected."
-        }), 400
+        return jsonify({"error": "No image selected."}), 400
+
+    recycling_advice = {
+        "cardboard": "Keep cardboard clean and dry. Flatten boxes before placing them in paper recycling.",
+        "glass": "Separate glass items carefully. Rinse containers and follow your local glass recycling rules.",
+        "metal": "Clean metal cans and containers before placing them in the appropriate recycling bin.",
+        "paper": "Keep paper clean and dry. Recycle newspapers, notebooks and other accepted paper products.",
+        "plastic": "Check the plastic type and local recycling rules. Rinse accepted containers before recycling.",
+        "trash": "This item was classified as residual waste. Check whether your local waste facility accepts it for special disposal."
+    }
 
     try:
         image = Image.open(file.stream).convert("RGB")
@@ -84,7 +91,6 @@ def predict():
         predictions = model.predict(image_array, verbose=0)[0]
 
         predicted_index = int(np.argmax(predictions))
-
         predicted_class = CLASS_NAMES[predicted_index]
 
         confidence = float(predictions[predicted_index]) * 100
@@ -92,6 +98,10 @@ def predict():
         return jsonify({
             "category": predicted_class,
             "confidence": round(confidence, 2),
+            "advice": recycling_advice.get(
+                predicted_class,
+                "Follow your local waste segregation guidelines."
+            ),
             "message": "Image classified successfully!"
         })
 
@@ -99,6 +109,7 @@ def predict():
         return jsonify({
             "error": "Unable to process this image. Please upload a valid image."
         }), 400
+
 
 
 @app.errorhandler(413)
