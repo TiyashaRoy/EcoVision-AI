@@ -1,5 +1,5 @@
 Flask
 gunicorn
-tensorflow
 numpy
 Pillow
+ai-edge-litert
