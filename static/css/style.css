@@ -327,3 +327,30 @@ footer {
     margin-bottom: 8px;
 }
 
+/* Smart Waste Insights */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.insight-card {
+    background: #f0f8f1;
+    border: 1px solid #cce8d1;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.insight-card h3 {
+    color: #187a3d;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.insight-card p {
+    color: #31533b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
