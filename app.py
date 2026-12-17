@@ -162,12 +162,18 @@ def predict():
         # Save successful prediction in SQLite
         database.save_prediction(predicted_class, confidence)
 
-        return jsonify({
-            "category": predicted_class,
-            "confidence": confidence,
-            "advice": ADVICE[predicted_class],
-            "message": "Image classified successfully!"
-        })
+      
+return jsonify({
+    "category": predicted_class,
+    "confidence": confidence,
+    "advice": ADVICE.get(predicted_class, {
+        "recommendation": "No recommendation available.",
+        "preparation": [],
+        "disposal": "Please follow your local waste disposal guidelines."
+    }),
+    "message": "Image classified successfully!"
+})
+
 
     except Exception as error:
         return jsonify({
