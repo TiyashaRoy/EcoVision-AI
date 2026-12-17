@@ -61,7 +61,24 @@ scanButton.addEventListener("click", async function () {
             data.confidence + "%";
 
         document.getElementById("advice").textContent =
-            data.advice || "Follow your local waste segregation guidelines.";
+           const advice = data.advice || {};
+
+const preparationSteps = Array.isArray(advice.preparation)
+    ? advice.preparation
+    : [];
+
+document.getElementById("advice").innerHTML = `
+    <h3>♻️ Recycling Recommendation</h3>
+    <p>${advice.recommendation || "No recommendation available."}</p>
+
+    <h3>Preparation Steps</h3>
+    <ul>
+        ${preparationSteps.map(step => `<li>${step}</li>`).join("")}
+    </ul>
+
+    <h3>Disposal Instructions</h3>
+    <p>${advice.disposal || "Follow your local disposal guidelines."}</p>
+`;
 
         resultBox.hidden = false;
         statusMessage.textContent = "Image classified successfully!";
