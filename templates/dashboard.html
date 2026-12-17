@@ -248,6 +248,25 @@
                     analytics.average_confidence + "%";
 
                 const categories = analytics.categories || [];
+                // Calculate potentially recyclable items
+const recyclableCategories = [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic"
+];
+
+const recyclableItems = categories
+    .filter(item =>
+        recyclableCategories.includes(
+            item.category.toLowerCase()
+        )
+    )
+    .reduce((total, item) => total + item.count, 0);
+
+document.getElementById("recyclable-items").textContent =
+    recyclableItems;
 
                 document.getElementById("most-detected").textContent =
                     categories.length
