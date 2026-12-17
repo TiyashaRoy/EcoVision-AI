@@ -62,6 +62,7 @@ scanButton.addEventListener("click", async function () {
 
         document.getElementById("advice").textContent =
           
+
 const advice = data.advice || {};
 
 const preparationSteps = Array.isArray(advice.preparation)
@@ -80,6 +81,7 @@ document.getElementById("advice").innerHTML = `
     <h3>Disposal Instructions</h3>
     <p>${advice.disposal || "Follow your local disposal guidelines."}</p>
 `;
+
 
 
         resultBox.hidden = false;
