@@ -243,46 +243,42 @@
                     categories.length
                     ? categories[0].category
                     : "--";
+                     const chartCanvas = document.getElementById("wastePieChart");
 
-                const chart = document.getElementById("category-chart");
-                chart.innerHTML = "";
-
-                if (categories.length === 0) {
-                    chart.innerHTML =
-                        '<p class="empty-message">No scans recorded yet. Try the AI Scanner!</p>';
-                } else {
-                    categories.forEach(item => {
-                        const percentage =
-                            analytics.total_scans > 0
-                            ? (item.count / analytics.total_scans) * 100
-                            : 0;
-
-                        const row = document.createElement("div");
-                        row.className = "category-row";
-
-                        const info = document.createElement("div");
-                        info.className = "category-info";
-
-                        const name = document.createElement("span");
-                        name.textContent = item.category;
-
-                        const count = document.createElement("span");
-                        count.textContent = item.count + " scans";
-
-                        info.append(name, count);
-
-                        const track = document.createElement("div");
-                        track.className = "progress-track";
-
-                        const fill = document.createElement("div");
-                        fill.className = "progress-fill";
-                        fill.style.width = percentage + "%";
-
-                        track.appendChild(fill);
-                        row.append(info, track);
-                        chart.appendChild(row);
-                    });
+if (categories.length === 0) {
+    chartCanvas.parentElement.innerHTML =
+        '<p class="empty-message">No scans recorded yet. Try the AI Scanner!</p>';
+} else {
+    new Chart(chartCanvas, {
+        type: "doughnut",
+        data: {
+            labels: categories.map(item => item.category),
+            datasets: [{
+                label: "Waste Scans",
+                data: categories.map(item => item.count),
+                backgroundColor: [
+                    "#239b65",
+                    "#3498db",
+                    "#f1c40f",
+                    "#9b59b6",
+                    "#e67e22",
+                    "#e74c3c"
+                ],
+                borderWidth: 3,
+                borderColor: "#ffffff",
+                hoverOffset: 12
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: "bottom"
                 }
+            }
+        }
+    });
+}      
 
                 const table = document.getElementById("history-table");
                 table.innerHTML = "";
