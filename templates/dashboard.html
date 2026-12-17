@@ -272,6 +272,46 @@
                     analytics.average_confidence + "%";
 
                 const categories = analytics.categories || [];
+                
+// Smart Waste Insights
+
+const sortedCategories = [...categories].sort(
+    (a, b) => Number(b.count) - Number(a.count)
+);
+
+const mostDetected = sortedCategories.length
+    ? sortedCategories[0].category
+    : "No scans yet";
+
+document.getElementById("insight-most-waste").textContent =
+    mostDetected;
+
+// Calculate recycling potential percentage
+const totalScans = Number(analytics.total_scans) || 0;
+
+const recyclablePercentage = totalScans > 0
+    ? ((recyclableItems / totalScans) * 100).toFixed(1)
+    : 0;
+
+document.getElementById("insight-recycling").textContent =
+    `${recyclablePercentage}% of scanned items belong to potentially recyclable categories.`;
+
+// Generate a dynamic waste management tip
+const wasteTips = {
+    cardboard: "Flatten cardboard boxes and keep them dry before recycling.",
+    glass: "Rinse glass containers and use designated glass collection points.",
+    metal: "Clean metal cans before placing them in the appropriate recycling stream.",
+    paper: "Keep recyclable paper clean and dry.",
+    plastic: "Check plastic types and local recycling rules before disposal.",
+    trash: "Check whether residual waste can be reused or requires special disposal."
+};
+
+const tip = sortedCategories.length
+    ? wasteTips[mostDetected.toLowerCase()]
+    : "Start scanning waste items to receive personalized waste management insights.";
+
+document.getElementById("insight-tip").textContent = tip;
+
                 // Calculate potentially recyclable items
 // Calculate potentially recyclable items
 const recyclableCategories = [
