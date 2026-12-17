@@ -25,13 +25,68 @@ CLASS_NAMES = [
     "trash"
 ]
 
+
 ADVICE = {
-    "cardboard": "Keep cardboard clean and dry. Flatten boxes before recycling.",
-    "glass": "Separate glass carefully, rinse it, and follow local recycling rules.",
-    "metal": "Clean metal cans and containers before placing them in the appropriate recycling bin.",
-    "paper": "Keep paper clean and dry before recycling.",
-    "plastic": "Check the plastic type and local recycling rules. Rinse containers before recycling.",
-    "trash": "This item is classified as residual waste. Check local rules for special disposal."
+    "cardboard": {
+        "recommendation": "Cardboard is generally recyclable when clean and dry.",
+        "preparation": [
+            "Remove plastic packaging and tape where practical.",
+            "Flatten cardboard boxes.",
+            "Keep cardboard away from moisture and food contamination."
+        ],
+        "disposal": "Place clean cardboard in the designated paper and cardboard recycling stream. Check local collection rules."
+    },
+
+    "glass": {
+        "recommendation": "Glass containers may be recyclable through designated glass collection systems.",
+        "preparation": [
+            "Empty the container.",
+            "Rinse away food or liquid residue.",
+            "Keep broken glass separate and handle it carefully."
+        ],
+        "disposal": "Use a designated glass recycling collection point. Not all glass products, such as mirrors and ceramics, belong in bottle recycling."
+    },
+
+    "metal": {
+        "recommendation": "Metal cans and containers can often be recycled.",
+        "preparation": [
+            "Empty food and beverage containers.",
+            "Rinse away leftover residue.",
+            "Keep sharp edges safely contained."
+        ],
+        "disposal": "Place accepted metal containers in the designated metal recycling stream."
+    },
+
+    "paper": {
+        "recommendation": "Clean paper can often be recycled into new paper products.",
+        "preparation": [
+            "Keep paper clean and dry.",
+            "Remove non-paper materials where practical.",
+            "Avoid mixing heavily soiled or greasy paper with recyclable paper."
+        ],
+        "disposal": "Place accepted paper in the designated paper recycling collection."
+    },
+
+    "plastic": {
+        "recommendation": "Some plastic containers can be recycled depending on their material and local facilities.",
+        "preparation": [
+            "Empty the container.",
+            "Rinse away leftover contents.",
+            "Check the recycling symbol and plastic type.",
+            "Separate caps and labels if local rules require it."
+        ],
+        "disposal": "Place only locally accepted plastic types in the designated recycling stream."
+    },
+
+    "trash": {
+        "recommendation": "This item is classified as residual waste and may not be accepted in standard recycling streams.",
+        "preparation": [
+            "Check whether the item can be reused.",
+            "Separate any recyclable components where practical.",
+            "Keep hazardous materials out of ordinary household waste."
+        ],
+        "disposal": "Follow local municipal disposal instructions. Use designated collection services for hazardous or electronic waste."
+    }
 }
 
 # Load the LiteRT model
