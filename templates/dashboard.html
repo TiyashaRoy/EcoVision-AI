@@ -1,8 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="en">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoVision | Analytics Dashboard</title>
@@ -181,12 +182,13 @@
 
         </section>
 
-        <section class="dashboard-panel">
-            <h2>Waste Category Distribution</h2>
-            <div id="category-chart">
-                <p class="empty-message">Loading category statistics...</p>
-            </div>
-        </section>
+       <section class="dashboard-panel">
+    <h2>Waste Category Distribution</h2>
+
+    <div style="max-width: 450px; margin: auto;">
+        <canvas id="wastePieChart"></canvas>
+    </div>
+</section>
 
         <section class="dashboard-panel">
             <h2>Prediction History</h2>
