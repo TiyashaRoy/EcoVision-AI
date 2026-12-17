@@ -293,3 +293,37 @@ footer {
     }
 }
 
+/* AI Recycling Recommendation Section */
+#advice {
+    margin-top: 20px;
+    padding: 22px;
+    background: #f0f8f1;
+    border: 1px solid #cce8d1;
+    border-radius: 14px;
+    color: #244b32;
+    line-height: 1.7;
+}
+
+#advice h3 {
+    color: #187a3d;
+    margin: 18px 0 8px;
+    font-size: 18px;
+}
+
+#advice h3:first-child {
+    margin-top: 0;
+}
+
+#advice p {
+    margin: 0 0 14px;
+}
+
+#advice ul {
+    padding-left: 22px;
+    margin: 8px 0 18px;
+}
+
+#advice li {
+    margin-bottom: 8px;
+}
+
