@@ -287,6 +287,67 @@ if (categories.length === 0) {
     });
 }      
 
+// Daily Waste Scanning Activity Chart
+const dailyCanvas = document.getElementById("dailyScanChart");
+
+const dailyCounts = {};
+
+history.forEach(record => {
+    const date = String(record.created_at).split("T")[0].split(" ")[0];
+
+    dailyCounts[date] = (dailyCounts[date] || 0) + 1;
+});
+
+const sortedDates = Object.keys(dailyCounts).sort();
+
+new Chart(dailyCanvas, {
+    type: "bar",
+
+    data: {
+        labels: sortedDates,
+
+        datasets: [{
+            label: "Waste Scans Per Day",
+            data: sortedDates.map(date => dailyCounts[date]),
+            backgroundColor: "#239b65",
+            borderRadius: 8,
+            barThickness: 45
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                display: true,
+                position: "top"
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                },
+                title: {
+                    display: true,
+                    text: "Number of Scans"
+                }
+            },
+
+            x: {
+                title: {
+                    display: true,
+                    text: "Scan Date"
+                }
+            }
+        }
+    }
+});
+
                 const table = document.getElementById("history-table");
                 table.innerHTML = "";
 
