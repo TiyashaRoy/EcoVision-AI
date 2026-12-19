@@ -219,6 +219,11 @@
 </section>
 
             <h2>Prediction History</h2>
+            
+<button id="exportCSV" type="button" class="export-button">
+    ⬇ Export Scan History (CSV)
+</button>
+
             <section class="dashboard-panel">
     <h2>Daily Waste Scanning Activity</h2>
 
@@ -272,7 +277,27 @@
                     analytics.average_confidence + "%";
 
                 const categories = analytics.categories || [];
-                
+                const recyclableCategories = [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic"
+];
+
+const recyclableItems = categories.reduce((total, item) => {
+    const category = String(item.category).trim().toLowerCase();
+
+    if (recyclableCategories.includes(category)) {
+        return total + Number(item.count);
+    }
+
+    return total;
+}, 0);
+
+document.getElementById("recyclable-items").textContent =
+    recyclableItems;
+
 // Smart Waste Insights
 
 const sortedCategories = [...categories].sort(
@@ -314,26 +339,6 @@ document.getElementById("insight-tip").textContent = tip;
 
                 // Calculate potentially recyclable items
 // Calculate potentially recyclable items
-const recyclableCategories = [
-    "cardboard",
-    "glass",
-    "metal",
-    "paper",
-    "plastic"
-];
-
-const recyclableItems = categories.reduce((total, item) => {
-    const category = String(item.category).trim().toLowerCase();
-
-    if (recyclableCategories.includes(category)) {
-        return total + Number(item.count);
-    }
-
-    return total;
-}, 0);
-
-document.getElementById("recyclable-items").textContent =
-    recyclableItems;
 
                 document.getElementById("most-detected").textContent =
                     categories.length
