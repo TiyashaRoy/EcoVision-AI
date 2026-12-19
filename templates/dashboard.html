@@ -483,7 +483,57 @@ new Chart(dailyCanvas, {
                     error.message;
             }
         }
+        
+// Export prediction history as CSV
+document.getElementById("exportCSV").addEventListener("click", async function () {
+    try {
+        const response = await fetch("/api/history");
 
+        if (!response.ok) {
+            throw new Error("Unable to export scan history.");
+        }
+
+        const history = await response.json();
+
+        if (!history.length) {
+            alert("No scan history available to export.");
+            return;
+        }
+
+        const headers = ["ID", "Category", "Confidence", "Date"];
+
+        const rows = history.map(record => [
+            record.id,
+            record.category,
+            record.confidence + "%",
+            record.created_at
+        ]);
+
+        const escapeCSV = value =>
+            `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+        const csvContent = [
+            headers,
+            ...rows
+        ].map(row => row.map(escapeCSV).join(",")).join("\n");
+
+        const blob = new Blob([csvContent], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "EcoVision_Scan_History.csv";
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        alert(error.message);
+    }
+});
         loadDashboard();
     </script>
 
