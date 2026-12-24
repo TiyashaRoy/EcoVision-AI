@@ -377,3 +377,128 @@ footer {
     overflow-wrap: anywhere;
 }
 
+/* Smart Waste Segregation Guide */
+
+.segregation-guide {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 30px 20px;
+}
+
+.segregation-guide h2 {
+    color: #176b45;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.segregation-guide > p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.segregation-guide .insight-card {
+    background: #ffffff;
+    border: 1px solid #dceee2;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.segregation-guide .insight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Smart Waste Segregation Guide */
+
+.segregation-guide {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 30px 20px;
+}
+
+.segregation-guide h2 {
+    color: #176b45;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.segregation-guide > p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.segregation-guide .insight-card {
+    background: #ffffff;
+    border: 1px solid #dceee2;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.segregation-guide .insight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Smart Waste Segregation Guide */
+
+.segregation-guide {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 30px 20px;
+}
+
+.segregation-guide h2 {
+    color: #176b45;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.segregation-guide > p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.segregation-guide .insight-card {
+    background: #ffffff;
+    border: 1px solid #dceee2;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.segregation-guide .insight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Smart Waste Segregation Guide */
+
+.segregation-guide {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 30px 20px;
+}
+
+.segregation-guide h2 {
+    color: #176b45;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.segregation-guide > p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.segregation-guide .insight-card {
+    background: #ffffff;
+    border: 1px solid #dceee2;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.segregation-guide .insight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
