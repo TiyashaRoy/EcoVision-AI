@@ -316,8 +316,28 @@ const recyclableItems = categories.reduce((total, item) => {
     return total;
 }, 0);
 
-document.getElementById("recyclable-items").textContent =
+
+// Environmental Impact Tracker
+
+document.getElementById("impact-recyclable").textContent =
     recyclableItems;
+
+document.getElementById("impact-percentage").textContent =
+    `${recyclablePercentage}%`;
+
+let impactMessage = "";
+
+if (recyclableItems === 0) {
+    impactMessage = "Start scanning items to explore recycling opportunities.";
+} else if (recyclablePercentage >= 70) {
+    impactMessage = "Great! Most detected items belong to potentially recyclable categories.";
+} else {
+    impactMessage = "Keep separating waste and checking local recycling guidelines.";
+}
+
+document.getElementById("impact-message").textContent =
+    impactMessage;
+
 
 // Smart Waste Insights
 
