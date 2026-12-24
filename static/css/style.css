@@ -501,4 +501,49 @@ footer {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
+/* EcoVision FAQ Section */
+
+.faq-section {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 35px 20px;
+}
+
+.faq-section h2 {
+    color: #176b45;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.faq-section > p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.faq-item {
+    background: #ffffff;
+    border: 1px solid #dceee2;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: 0.25s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+}
+
+.faq-item h3 {
+    color: #187a3d;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.faq-item p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
 
