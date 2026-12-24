@@ -354,3 +354,26 @@ footer {
     line-height: 1.6;
 }
 
+/* Environmental Impact Tracker */
+
+#impact-recyclable,
+#impact-percentage {
+    font-size: 28px;
+    font-weight: 700;
+    color: #187a3d;
+    margin-top: 12px;
+}
+
+#impact-message {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #31533b;
+    margin-top: 12px;
+}
+
+#impact-recyclable,
+#impact-percentage,
+#impact-message {
+    overflow-wrap: anywhere;
+}
+
